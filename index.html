@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WIDE BETTA | Betta Fish Marketplace</title>
+
+<style>
+:root {
+  --bg:#071525;
+  --card:#10243a;
+  --blue:#1689df;
+  --light:#dceeff;
+  --muted:#91a9bf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:white;
+}
+header{
+  background:#0b2036;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #1c3b59;
+}
+.logo{font-size:25px;font-weight:bold;color:#36aaff}
+.logo span{color:white}
+nav a{
+  color:white;text-decoration:none;
+  margin-left:22px;font-size:14px;
+}
+.cart-btn{
+  background:var(--blue);
+  border:0;color:white;padding:11px 17px;
+  border-radius:8px;cursor:pointer;font-weight:bold;
+}
+.hero{
+  padding:85px 8%;
+  min-height:390px;
+  display:flex;align-items:center;
+  background:linear-gradient(90deg,#071525 25%,#071525dd 55%,#07152555),
+  url('https://tropicflow.com/cdn/shop/files/koi-red-galaxy-plakat-male-betta-fish-black-base_4.png?v=1710297146&width=1445') center/cover;
+}
+.hero-content{max-width:550px}
+.hero h1{font-size:48px;margin-bottom:18px}
+.hero h1 span{color:#30aaff}
+.hero p{color:#c1d2e1;line-height:1.8}
+.hero a{
+  display:inline-block;margin-top:25px;
+  background:var(--blue);color:white;
+  padding:13px 25px;border-radius:7px;
+  text-decoration:none;font-weight:bold;
+}
+section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px}
+.section-title p{color:var(--muted);margin-top:9px}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+.product{
+  background:var(--card);
+  border:1px solid #203b57;
+  border-radius:13px;
+  overflow:hidden;
+  transition:.25s;
+}
+.product:hover{transform:translateY(-5px);border-color:var(--blue)}
+.product img{
+  width:100%;height:205px;
+  object-fit:contain;background:#091522;
+  display:block;
+}
+.product-info{padding:17px}
+.product-info h3{font-size:17px;margin-bottom:9px}
+.price{color:#42b2ff;font-size:19px;font-weight:bold}
+.product-info select{
+  width:100%;padding:10px;margin-top:13px;
+  background:#091a2b;color:white;
+  border:1px solid #34516c;border-radius:6px;
+}
+.add{
+  width:100%;padding:11px;margin-top:12px;
+  background:var(--blue);color:white;
+  border:0;border-radius:7px;cursor:pointer;
+  font-weight:bold;
+}
+.add:hover,.cart-btn:hover{background:#0870bd}
+.about{
+  background:#0b2036;
+  text-align:center;
+}
+.about p{
+  color:#b9cbdc;line-height:1.9;
+  max-width:700px;margin:15px auto;
+}
+.contact{
+  text-align:center;
+}
+.contact p{color:#b9cbdc;line-height:2}
+.contact a{
+  display:inline-block;margin-top:15px;
+  padding:13px 25px;background:#168b50;
+  color:white;text-decoration:none;border-radius:7px;
+}
+footer{
+  background:#050e19;text-align:center;
+  padding:23px;color:#829bb1;font-size:13px;
+}
+.drawer{
+  position:fixed;right:-420px;top:0;
+  width:380px;max-width:100%;height:100%;
+  background:#10243a;z-index:30;
+  padding:23px;transition:.3s;
+  overflow-y:auto;
+  box-shadow:-5px 0 25px #0008;
+}
+.drawer.open{right:0}
+.drawer-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:25px;
+}
+.close{
+  background:none;border:0;color:white;
+  font-size:28px;cursor:pointer;
+}
+.cart-item{
+  padding:13px 0;border-bottom:1px solid #34516c;
+  display:flex;justify-content:space-between;gap:10px;
+}
+.cart-item small{color:#9eb4c9}
+.remove{
+  background:#a92d39;color:white;border:0;
+  padding:5px 9px;border-radius:5px;cursor:pointer;
+}
+.total{margin:25px 0;font-size:20px;font-weight:bold}
+.checkout{
+  width:100%;padding:14px;
+  background:#168b50;color:white;
+  border:0;border-radius:7px;font-weight:bold;
+  cursor:pointer;
+}
+.empty{color:#9eb4c9;text-align:center;padding:35px 0}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{display:none}
+  .hero{padding:65px 7%;min-height:350px}
+  .hero h1{font-size:35px}
+  section{padding:45px 5%}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product img{height:145px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:14px}
+  .price{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WIDE <span>BETTA</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#catalog">Katalog</a>
+    <a href="#about">Tentang Kami</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()">
+    🛒 Keranjang (<span id="cartCount">0</span>)
+  </button>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1>Discover The Beauty of <span>Betta Fish</span></h1>
+    <p>
+      Selamat datang di WIDE BETTA. Temukan berbagai pilihan
+      ikan cupang berkualitas dengan warna dan karakteristik
+      yang menarik untuk melengkapi koleksi Anda.
+    </p>
+    <a href="#catalog">Lihat Katalog</a>
+  </div>
+</div>
+
+<section id="catalog">
+  <div class="section-title">
+    <h2>Our Betta Collection</h2>
+    <p>Pilihan ikan cupang WIDE BETTA</p>
+  </div>
+
+  <div class="products" id="productList">
+
+    <div class="product">
+      <img src="https://www.coastgemusa.com/cdn/shop/files/Black_Koi_Galaxy_Male_Betta_Halfmoon.jpg?v=1748643670&width=800" alt="Black Samurai Betta" loading="lazy">
+      <div class="product-info">
+        <h3>Black Samurai</h3>
+        <div class="price">Rp50.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('Black Samurai',50000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Betta%20splendens.jpg" alt="Red Dragon Betta" loading="lazy">
+      <div class="product-info">
+        <h3>Red Dragon Snow</h3>
+        <div class="price">Rp65.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('Red Dragon Snow',65000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/N01-296%20OHM%20The%20Armageddon%20Meteor.jpg" alt="Pink Armageddon Betta" loading="lazy">
+      <div class="product-info">
+        <h3>Pink Armageddon</h3>
+        <div class="price">Rp75.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('Pink Armageddon',75000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Betta%20Blue%20Rim.jpg" alt="Blue Rim Betta" loading="lazy">
+      <div class="product-info">
+        <h3>Blue Rim</h3>
+        <div class="price">Rp55.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('Blue Rim',55000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://zagafarm.com/cdn/shop/files/VideoCapture_20230704-225715.png?v=1689054919" alt="Multicolor Betta" loading="lazy">
+      <div class="product-info">
+        <h3>Multicolor</h3>
+        <div class="price">Rp60.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('Multicolor',60000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://tropicflow.com/cdn/shop/files/koi-red-galaxy-plakat-male-betta-fish-black-base_4.png?v=1710297146&width=1445" alt="Red Koi Galaxy Betta" loading="lazy">
+      <div class="product-info">
+        <h3>Red Koi Galaxy</h3>
+        <div class="price">Rp80.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('Red Koi Galaxy',80000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nemo-Galaxy-HMPK.jpg" alt="FCCP Betta" loading="lazy">
+      <div class="product-info">
+        <h3>FCCP</h3>
+        <div class="price">Rp90.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('FCCP',90000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yellow%20halfmoon%20Betta%20splendens.jpg" alt="Yellow Base Betta" loading="lazy">
+      <div class="product-info">
+        <h3>Yellow Base</h3>
+        <div class="price">Rp100.000</div>
+        <select class="tail">
+          <option>Halfmoon</option><option>Plakat</option>
+          <option>Crown Tail</option><option>Veil Tail</option>
+          <option>Double Tail</option>
+        </select>
+        <button class="add" onclick="addCart('Yellow Base',100000,this)">Tambah Keranjang</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-title"><h2>About WIDE BETTA</h2></div>
+  <p>
+    WIDE BETTA merupakan usaha yang bergerak di bidang
+    penjualan ikan cupang hias. Kami menyediakan berbagai
+    pilihan ikan cupang dengan variasi warna dan jenis ekor
+    untuk memenuhi kebutuhan para pecinta ikan hias.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title"><h2>Contact Us</h2></div>
+  <p>Chatra Residence Kalisuren Blok B1</p>
+  <p>Jl. Raya Kalisuren No.60, Tajur Halang, Bogor 16320</p>
+  <a href="https://wa.me/6281318566356" target="_blank">
+    Hubungi WhatsApp
+  </a>
+</section>
+
+<footer>
+  © 2026 WIDE BETTA. All Rights Reserved.
+</footer>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Keranjang Belanja</h2>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
+
+  <div id="cartItems">
+    <div class="empty">Keranjang masih kosong.</div>
+  </div>
+
+  <div class="total">
+    Total: <span id="total">Rp0</span>
+  </div>
+
+  <button class="checkout" onclick="checkout()">
+    Checkout via WhatsApp
+  </button>
+</div>
+
+<script>
+const WA_NUMBER = "6281318566356";
+let cart = [];
+
+function rupiah(number){
+  return "Rp" + number.toLocaleString("id-ID");
+}
+
+function addCart(name,price,button){
+  const tail = button.parentElement.querySelector(".tail").value;
+  const existing = cart.find(item =>
+    item.name === name && item.tail === tail
+  );
+
+  if(existing){
+    existing.qty++;
+  }else{
+    cart.push({name,price,tail,qty:1});
+  }
+
+  renderCart();
+  openCart();
+}
+
+function renderCart(){
+  const container = document.getElementById("cartItems");
+  const count = cart.reduce((sum,item)=>sum+item.qty,0);
+  const total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("total").textContent = rupiah(total);
+
+  if(cart.length===0){
+    container.innerHTML='<div class="empty">Keranjang masih kosong.</div>';
+    return;
+  }
+
+  container.innerHTML=cart.map((item,index)=>`
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong><br>
+        <small>${item.tail} | ${rupiah(item.price)}</small><br>
+        <small>Jumlah: ${item.qty}</small>
+      </div>
+      <button class="remove" onclick="removeItem(${index})">Hapus</button>
+    </div>
+  `).join("");
+}
+
+function removeItem(index){
+  cart.splice(index,1);
+  renderCart();
+}
+
+function openCart(){
+  document.getElementById("drawer").classList.add("open");
+}
+
+function closeCart(){
+  document.getElementById("drawer").classList.remove("open");
+}
+
+function checkout(){
+  if(cart.length===0){
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  let message="Halo WIDE BETTA, saya ingin memesan:%0A%0A";
+  let total=0;
+
+  cart.forEach((item,index)=>{
+    message+=`${index+1}. ${item.name}%0A`;
+    message+=`Jenis ekor: ${item.tail}%0A`;
+    message+=`Jumlah: ${item.qty}%0A`;
+    message+=`Harga: ${rupiah(item.price*item.qty)}%0A%0A`;
+    total+=item.price*item.qty;
+  });
+
+  message+=`Total pesanan: ${rupiah(total)}`;
+  window.open(
+    `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(decodeURIComponent(message))}`,
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
